@@ -16,8 +16,8 @@
  */
 package org.apache.camel.example.springboot.infinispan;
 
+import org.infinispan.client.hotrod.DefaultTemplate;
 import org.infinispan.client.hotrod.RemoteCacheManager;
-import org.infinispan.configuration.cache.CacheMode;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -50,10 +50,7 @@ public class InfinispanConfiguration {
                 .realm("default");
 
         RemoteCacheManager cacheManager = new RemoteCacheManager(clientBuilder.build());
-        cacheManager.administration().getOrCreateCache(
-                CACHE_NAME,
-                new org.infinispan.configuration.cache.ConfigurationBuilder()
-                        .clustering().cacheMode(CacheMode.DIST_SYNC).build());
+        cacheManager.administration().getOrCreateCache(CACHE_NAME, DefaultTemplate.DIST_SYNC);
         return cacheManager;
     }
 }
