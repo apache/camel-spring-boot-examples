@@ -56,6 +56,22 @@ Start ssl-client in a separate terminal:
 
 to show the full handshake it is possible to add `-Dspring-boot.run.jvmArguments="-Djavax.net.debug=all"` in the start command line
 
+=== Run the tests
+
+The tests generate their own certificates, and cover the one way and the two ways scenarios:
+
+    $ mvn test
+
+=== Check the key exchange
+
+With OpenSSL 3.5 or later, see which key exchange the server negotiates:
+
+    $ openssl s_client -connect localhost:8443 </dev/null | grep -E 'group|Temp Key'
+
+On JDK 27, and on JDK 25.0.5 or later, it prints `Negotiated TLS1.3 group: X25519MLKEM768`, a post-quantum hybrid. No
+configuration is needed. A JDK that does not have it prints `Peer Temp Key: X25519`, which is classical. See
+https://camel.apache.org/manual/camel-configuration-utilities.html#_post_quantum_cryptography_pqc_tls_configuration[Post-Quantum Cryptography (PQC) TLS Configuration].
+
 
 === Help and contributions
 

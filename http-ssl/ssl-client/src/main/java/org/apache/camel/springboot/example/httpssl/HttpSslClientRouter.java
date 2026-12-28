@@ -32,6 +32,6 @@ public class HttpSslClientRouter extends RouteBuilder {
 
 		from("direct:call-ssl-server")
 				.removeHeaders("CamelHttp*")
-				.to("https://localhost:8443/ping");
+				.to("{{ssl-server.url}}/ping");
 	}
 }
