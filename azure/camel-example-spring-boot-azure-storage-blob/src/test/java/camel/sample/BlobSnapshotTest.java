@@ -64,7 +64,7 @@ public class BlobSnapshotTest {
     static final String BLOB_NAME = "snapshot-blob.txt";
     static final String ORIGINAL_CONTENT = "original snapshot content";
 
-    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.35.0")
+    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.38.0")
             .withExposedPorts(10000)
             .waitingFor(Wait.forListeningPort());
 

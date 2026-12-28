@@ -64,7 +64,7 @@ public class BlobSmokeTest {
             "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==";
     static final String CONTAINER_NAME = "smoketest";
 
-    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.35.0")
+    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.38.0")
             .withExposedPorts(10000)
             .waitingFor(Wait.forListeningPort());
 

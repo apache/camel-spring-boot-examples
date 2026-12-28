@@ -64,7 +64,7 @@ public class BlobTagsTest {
     static final String CONTAINER_NAME = "tagtest";
     static final String BLOB_NAME = "test-blob.txt";
 
-    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.35.0")
+    static GenericContainer<?> azurite = new GenericContainer<>("mcr.microsoft.com/azure-storage/azurite:3.38.0")
             .withExposedPorts(10000)
             .waitingFor(Wait.forListeningPort());
 
