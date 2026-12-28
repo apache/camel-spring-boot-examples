@@ -137,6 +137,13 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<version>${spring-boot-version}</version>
+				<configuration>
+					<!-- JKube 1.20.0 can not read the layers of Spring Boot 4.1 or later,
+					see https://github.com/eclipse-jkube/jkube/issues/3978 -->
+					<layers>
+						<enabled>false</enabled>
+					</layers>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
