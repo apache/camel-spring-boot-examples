@@ -28,7 +28,7 @@
 
 	<artifactId>camel-example-spring-boot-strimzi</artifactId>
 	<name>Camel SB Examples :: Strimzi</name>
-	<description>Camel example which a route is defined in XML for Strimzi integration on Openshift/Kubernetes</description>
+	<description>Camel example that uses Strimzi, Kafka on Kubernetes/OpenShift, with TLS</description>
 
 	<properties>
 		<category>Messaging</category>
@@ -90,6 +90,13 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<version>${spring-boot-version}</version>
+				<configuration>
+					<!-- JKube 1.20.0 can not read the layers of Spring Boot 4.1 or later,
+					see https://github.com/eclipse-jkube/jkube/issues/3978 -->
+					<layers>
+						<enabled>false</enabled>
+					</layers>
+				</configuration>
 				<executions>
 					<execution>
 						<goals>
@@ -109,6 +116,26 @@
 					<plugin>
 						<groupId>org.eclipse.jkube</groupId>
 						<artifactId>kubernetes-maven-plugin</artifactId>
+						<version>${jkube-maven-plugin-version}</version>
+						<executions>
+							<execution>
+								<goals>
+									<goal>resource</goal>
+									<goal>build</goal>
+								</goals>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>openshift</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.eclipse.jkube</groupId>
+						<artifactId>openshift-maven-plugin</artifactId>
 						<version>${jkube-maven-plugin-version}</version>
 						<executions>
 							<execution>
