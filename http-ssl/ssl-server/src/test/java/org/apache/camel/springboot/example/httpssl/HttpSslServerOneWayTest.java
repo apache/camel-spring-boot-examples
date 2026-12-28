@@ -22,6 +22,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
 import org.apache.camel.test.spring.junit6.CamelSpringBootTest;
 import org.junit.jupiter.api.Test;
@@ -58,7 +59,7 @@ class HttpSslServerOneWayTest {
 
 	private HttpResponse<String> ping(String keyStore) throws Exception {
 		return HttpClient.newBuilder().sslContext(TestKeyStores.sslContext(keyStore, "client-truststore.jks")).build().send(
-				HttpRequest.newBuilder(URI.create("https://localhost:" + port + "/ping")).build(),
+				HttpRequest.newBuilder(URI.create("https://localhost:" + port + "/ping")).timeout(Duration.ofSeconds(30)).build(),
 				HttpResponse.BodyHandlers.ofString());
 	}
 }

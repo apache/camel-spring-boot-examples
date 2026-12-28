@@ -17,15 +17,16 @@
 package org.apache.camel.springboot.example.httpssl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-
-import javax.net.ssl.SSLHandshakeException;
+import java.net.http.HttpTimeoutException;
+import java.time.Duration;
 
 import org.apache.camel.test.spring.junit6.CamelSpringBootTest;
 import org.junit.jupiter.api.Test;
@@ -63,15 +64,18 @@ class HttpSslServerTwoWaysTest {
 	}
 
 	@Test
-	void rejectsAClientWithoutCertificate() {
-		SSLHandshakeException e = assertThrows(SSLHandshakeException.class, () -> ping(null));
+	void rejectsAClientWithoutCertificate() throws Exception {
+		// the server is up, so the certificate is the only difference with the call that fails
+		assertEquals(200, ping("client.jks").statusCode());
 
-		assertTrue(e.getMessage().contains("certificate_required"), e.getMessage());
+		// a TLS alert or, when the server closes the connection first, a connection reset
+		IOException e = assertThrows(IOException.class, () -> ping(null));
+		assertFalse(e instanceof HttpTimeoutException, "The server must reject the client, not hang");
 	}
 
 	private HttpResponse<String> ping(String keyStore) throws Exception {
 		return HttpClient.newBuilder().sslContext(TestKeyStores.sslContext(keyStore, "client-truststore.jks")).build().send(
-				HttpRequest.newBuilder(URI.create("https://localhost:" + port + "/ping")).build(),
+				HttpRequest.newBuilder(URI.create("https://localhost:" + port + "/ping")).timeout(Duration.ofSeconds(30)).build(),
 				HttpResponse.BodyHandlers.ofString());
 	}
 }
